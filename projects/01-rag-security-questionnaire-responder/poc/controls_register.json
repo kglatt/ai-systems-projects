@@ -1,0 +1,62 @@
+[
+  {
+    "id": "ENC-01",
+    "domain": "encryption",
+    "status": "implemented",
+    "owner": "Head of Platform Security",
+    "evidence_link": "https://evidence.lumen-cloud.example/enc-01/encryption-policy-v4.pdf",
+    "review_date": "2027-03-31",
+    "customer_shareable": true,
+    "approved_text": "Customer data at rest is encrypted with AES-256. Data in transit is protected with TLS 1.2 or higher."
+  },
+  {
+    "id": "ACC-01",
+    "domain": "access_control",
+    "status": "implemented",
+    "owner": "Director of IT",
+    "evidence_link": "https://evidence.lumen-cloud.example/acc-01/access-control-standard-v7.pdf",
+    "review_date": "2027-02-28",
+    "customer_shareable": true,
+    "approved_text": "Multi-factor authentication is required for all employees on production and corporate systems. Access is granted by role and reviewed every quarter."
+  },
+  {
+    "id": "CERT-02",
+    "domain": "certification",
+    "status": "planned",
+    "owner": "Head of Compliance",
+    "evidence_link": "https://evidence.lumen-cloud.example/cert-02/iso27001-readiness-plan.pdf",
+    "review_date": "2027-01-31",
+    "customer_shareable": true,
+    "approved_text": "We are not currently certified to ISO 27001. Certification is planned."
+  },
+  {
+    "id": "PEN-01",
+    "domain": "vulnerability_management",
+    "status": "implemented",
+    "owner": "Security Engineering Manager",
+    "evidence_link": "https://evidence.lumen-cloud.example/pen-01/2025-pentest-summary.pdf",
+    "review_date": "2025-09-30",
+    "customer_shareable": true,
+    "approved_text": "Independent penetration tests of the production application are performed once a year."
+  },
+  {
+    "id": "LOG-02",
+    "domain": "logging_monitoring",
+    "status": "partial",
+    "owner": "Head of Site Reliability",
+    "evidence_link": "https://evidence.lumen-cloud.example/log-02/log-retention-standard-v3.pdf",
+    "review_date": "2027-04-30",
+    "customer_shareable": true,
+    "approved_text": "Production audit logs are retained for 90 days. Retention beyond 90 days is not currently provided."
+  },
+  {
+    "id": "VEND-03",
+    "domain": "vendor_management",
+    "status": "implemented",
+    "owner": "Procurement Lead",
+    "evidence_link": "https://evidence.lumen-cloud.example/vend-03/vendor-register.xlsx",
+    "review_date": "2027-01-15",
+    "customer_shareable": false,
+    "approved_text": "Log pipeline vendor: Quillbridge Analytics. Support mail relay: Tarn Mail Relay. Primary hosting region: Halden Cloud eu-west-2."
+  }
+]

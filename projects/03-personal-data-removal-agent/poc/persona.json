@@ -1,0 +1,26 @@
+{
+ "note": "Synthetic persona. No real personal data belongs in this repo.",
+ "first": "Jane",
+ "last": "Example",
+ "middle_initial": "M",
+ "name_variants": [
+  "Jane Example",
+  "Jane M. Example",
+  "Jane Marie Example"
+ ],
+ "cities": [
+  "Sarasota, FL",
+  "Tampa, FL"
+ ],
+ "age": 41,
+ "relatives": [
+  "John Example"
+ ],
+ "optout_email": "jane.optout@example.test",
+ "never_send": [
+  "home_address",
+  "phone",
+  "ssn",
+  "date_of_birth"
+ ]
+}

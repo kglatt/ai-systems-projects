@@ -4,15 +4,15 @@
 
 Three product specs showing how I would bring AI into regulated, high-trust work: cybersecurity, healthcare administration and consumer privacy. Each one targets a workflow that is slow, repetitive and expensive to get wrong, and each is built so a person stays accountable for the decisions that matter.
 
-> **Status: design specs with pilot plans.** Each project has an architecture, design decisions, guardrails, an evaluation plan and a path to a first pilot. They are not deployed systems. The scenarios use fictional organizations and synthetic data, and every number is a target, not a result.
+> **Status: design specs, each with a runnable proof of concept.** Every project has an architecture, design decisions, guardrails, an evaluation plan and a path to a first pilot. Each also ships a proof of concept that runs on the Python standard library with no keys or packages, and CI runs its release gates on every change. They are smoke tests on synthetic data, not benchmarks and not deployed systems. The scenarios use fictional organizations. Numbers in a spec are targets. Numbers in a proof of concept's sample output are results of that synthetic run, and each README says what they do not show.
 
 ## Projects
 
-| # | Project | Domain | Pattern | What it improves | Target (illustrative) |
-| --- | --- | --- | --- | --- | --- |
-| 1 | [Security Questionnaire Responder](projects/01-rag-security-questionnaire-responder/README.md) | Cybersecurity and compliance | RAG | Turnaround on customer security questionnaires, without risky claims | Same-day first drafts, with no claim outside the controls register |
-| 2 | [Prior Authorization Packet Builder](projects/02-multi-agent-prior-authorization-builder/README.md) | Healthcare administration | Multi-agent: plan, parallel, judge, failures | Incomplete requests, and the staff time spent assembling them | Typical packet in under 15 minutes, with higher first-pass completeness |
-| 3 | [Personal Data Removal Agent](projects/03-personal-data-removal-agent/README.md) | Consumer privacy | Browser agent: goal, navigate, done | The hours it takes to find and opt out of data-broker listings | Most found listings removed within 45 days, with no wrong-person submissions |
+| # | Project | Domain | Pattern | What it improves | Target (illustrative) | Runnable proof |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | [Security Questionnaire Responder](projects/01-rag-security-questionnaire-responder/README.md) | Cybersecurity and compliance | RAG | Turnaround on customer security questionnaires, without risky claims | Same-day first drafts, with no claim outside the controls register | [Guardrails](projects/01-rag-security-questionnaire-responder/poc/) and a [model-in-the-loop eval](projects/01-rag-security-questionnaire-responder/eval/) |
+| 2 | [Prior Authorization Packet Builder](projects/02-multi-agent-prior-authorization-builder/README.md) | Healthcare administration | Multi-agent: plan, parallel, judge, failures | Incomplete requests, and the staff time spent assembling them | Typical packet in under 15 minutes, with higher first-pass completeness | [Pipeline with a judge and 15 labelled requests](projects/02-multi-agent-prior-authorization-builder/poc/) |
+| 3 | [Personal Data Removal Agent](projects/03-personal-data-removal-agent/README.md) | Consumer privacy | Browser agent: goal, navigate, done | The hours it takes to find and opt out of data-broker listings | Most found listings removed within 45 days, with no wrong-person submissions | [Agent against a local mock-broker sandbox](projects/03-personal-data-removal-agent/poc/) |
 
 My payments and API work is in a separate repo: [API and Endpoints Projects](https://github.com/kglatt/api-and-endpoints-projects).
 

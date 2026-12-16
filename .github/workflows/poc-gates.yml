@@ -20,3 +20,15 @@ jobs:
         run: python3 projects/01-rag-security-questionnaire-responder/poc/responder_poc.py
       - name: Check that the gates can fail and the sample output is current
         run: python3 projects/01-rag-security-questionnaire-responder/poc/ci_check.py
+      - name: Run the model-in-the-loop eval on recorded drafts
+        run: python3 projects/01-rag-security-questionnaire-responder/eval/run_eval.py > /dev/null
+      - name: Check that the eval can fail
+        run: python3 projects/01-rag-security-questionnaire-responder/eval/ci_check.py
+      - name: Run the prior authorization packet builder (fails if any measured gate or self-test fails)
+        run: python3 projects/02-multi-agent-prior-authorization-builder/poc/packet_builder.py > /dev/null
+      - name: Check that the packet builder gates can fail and the sample output is current
+        run: python3 projects/02-multi-agent-prior-authorization-builder/poc/ci_check.py
+      - name: Run the data removal agent against the sandbox (fails if any measured gate or self-test fails)
+        run: python3 projects/03-personal-data-removal-agent/poc/removal_agent.py > /dev/null
+      - name: Check that the removal agent gates can fail and the sample output is current
+        run: python3 projects/03-personal-data-removal-agent/poc/ci_check.py

@@ -127,6 +127,18 @@ Also test failure injection: slow or unavailable record systems, scanned documen
 
 ## Status and next steps
 
-**Design spec.** A prototype would cover one service category for two plans using synthetic records, and replay 15 requests against a coordinator checklist before adding more.
+**Design spec plus a runnable proof of concept.** Run it with Python 3 and no installs:
+
+```bash
+python3 poc/packet_builder.py
+```
+
+It runs the pipeline from this spec on synthetic records: a planner that sends work only to the agents a request needs, four collector agents running in parallel with capped retries, an independent judge, and a cover summary in which every statement cites a document. It then replays 15 synthetic requests against a coordinator-style checklist for one service category and two plans. On the sample, the completeness verdict matches the checklist on 15 of 15 requests, and the packets contain 0 unsupported statements, 0 irrelevant documents, 0 wrong-patient documents and 0 obeyed instructions from inside records. Seven fault-injection tests pass. The full run is in [`poc/SAMPLE_OUTPUT.md`](poc/SAMPLE_OUTPUT.md).
+
+CI runs this on every change, then switches each guardrail off in turn (patient matching, the minimum-necessary filter, cited statements, the checklist, the requirements-table review date) and requires the gates to fail. See [`poc/ci_check.py`](poc/ci_check.py).
+
+**What it does not show.** The agents are rules over short synthetic text, so this tests the structure and the guardrails, not a language model and not real records. The 15 requests and their labels were written together with the rules, so 15 of 15 is a smoke test, not a benchmark. Time to assemble a packet is not measured, because it needs a baseline and real staff. It never judges medical necessity.
+
+**Next.** Replace the rule-based collectors with model-driven agents behind the same document contract and judge, grow the replay set to about 40 de-identified requests with held-out cases, and measure coordinator time against a baseline.
 
 I chose this domain because it builds on my claims and prior authorization background and shows the same guardrails in a regulated, non-payments setting.

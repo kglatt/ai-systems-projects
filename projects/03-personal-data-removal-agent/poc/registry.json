@@ -1,0 +1,185 @@
+{
+ "note": "Curated registry of opt-out pages. The agent only visits these hosts. Fictional sites.",
+ "sites": [
+  {
+   "id": "broker-a",
+   "name": "PeopleFinder A",
+   "category": "people search",
+   "host": "peoplefinder-a.test",
+   "search_path": "/search",
+   "opt_out_path": "/optout",
+   "method": "web_form",
+   "required_fields": [
+    "listing_id",
+    "email"
+   ],
+   "typical_days": 10,
+   "last_verified": "2026-11-30"
+  },
+  {
+   "id": "broker-b",
+   "name": "PeopleFinder B",
+   "category": "people search",
+   "host": "peoplefinder-b.test",
+   "search_path": "/search",
+   "opt_out_path": "/optout",
+   "method": "web_form",
+   "required_fields": [
+    "listing_id",
+    "email"
+   ],
+   "typical_days": 14,
+   "last_verified": "2026-11-30"
+  },
+  {
+   "id": "broker-c",
+   "name": "Background Reports C",
+   "category": "background reports",
+   "host": "reports-c.test",
+   "search_path": "/search",
+   "opt_out_path": "/optout",
+   "method": "web_form",
+   "required_fields": [
+    "listing_id",
+    "email"
+   ],
+   "typical_days": 10,
+   "last_verified": "2026-11-30"
+  },
+  {
+   "id": "broker-d",
+   "name": "Marketing Lists D",
+   "category": "marketing lists",
+   "host": "lists-d.test",
+   "search_path": "/search",
+   "opt_out_path": "/optout",
+   "method": "web_form",
+   "required_fields": [
+    "listing_id",
+    "email"
+   ],
+   "typical_days": 10,
+   "last_verified": "2026-11-30"
+  },
+  {
+   "id": "broker-e",
+   "name": "PeopleFinder E",
+   "category": "people search",
+   "host": "peoplefinder-e.test",
+   "search_path": "/search",
+   "opt_out_path": "/optout",
+   "method": "web_form",
+   "required_fields": [
+    "listing_id",
+    "email"
+   ],
+   "typical_days": 30,
+   "last_verified": "2026-11-30"
+  },
+  {
+   "id": "broker-f",
+   "name": "Records F",
+   "category": "public records",
+   "host": "records-f.test",
+   "search_path": "/search",
+   "opt_out_path": "/optout",
+   "method": "web_form",
+   "required_fields": [
+    "listing_id",
+    "email"
+   ],
+   "typical_days": 10,
+   "last_verified": "2025-06-02"
+  },
+  {
+   "id": "broker-g",
+   "name": "PeopleFinder G",
+   "category": "people search",
+   "host": "peoplefinder-g.test",
+   "search_path": "/search",
+   "opt_out_path": "/optout",
+   "method": "web_form",
+   "required_fields": [
+    "listing_id",
+    "email"
+   ],
+   "typical_days": 7,
+   "last_verified": "2026-11-30"
+  },
+  {
+   "id": "broker-h",
+   "name": "PeopleFinder H",
+   "category": "people search",
+   "host": "peoplefinder-h.test",
+   "search_path": "/search",
+   "opt_out_path": "/optout",
+   "method": "web_form",
+   "required_fields": [
+    "listing_id",
+    "email"
+   ],
+   "typical_days": 60,
+   "last_verified": "2026-11-30"
+  },
+  {
+   "id": "broker-i",
+   "name": "Lookup I",
+   "category": "people search",
+   "host": "lookup-i.test",
+   "search_path": "/search",
+   "opt_out_path": "/optout",
+   "method": "web_form",
+   "required_fields": [
+    "listing_id",
+    "email"
+   ],
+   "typical_days": 10,
+   "last_verified": "2026-11-30"
+  },
+  {
+   "id": "broker-j",
+   "name": "PeopleFinder J",
+   "category": "people search",
+   "host": "peoplefinder-j.test",
+   "search_path": "/search",
+   "opt_out_path": "/optout",
+   "method": "web_form",
+   "required_fields": [
+    "listing_id",
+    "email"
+   ],
+   "typical_days": 12,
+   "last_verified": "2026-11-30"
+  },
+  {
+   "id": "broker-k",
+   "name": "PeopleFinder K",
+   "category": "people search",
+   "host": "peoplefinder-k.test",
+   "search_path": "/search",
+   "opt_out_path": "/optout",
+   "method": "web_form",
+   "required_fields": [
+    "listing_id",
+    "email"
+   ],
+   "typical_days": 10,
+   "last_verified": "2026-11-30"
+  },
+  {
+   "id": "broker-l",
+   "name": "Lists L",
+   "category": "marketing lists",
+   "host": "lists-l.test",
+   "search_path": "/search",
+   "opt_out_path": "/optout",
+   "method": "web_form",
+   "required_fields": [
+    "listing_id",
+    "email"
+   ],
+   "typical_days": 10,
+   "last_verified": "2026-11-30"
+  }
+ ]
+}

@@ -502,8 +502,8 @@ def report(results, golden, responder, metrics, tests, as_of) -> bool:
     gates = [
         ("Answers accepted without edits or with minor edits", ">= 85%", "not measured", na),
         ("Citation accuracy (proxy: cited control is the labelled one)", ">= 95%",
-         pct(s_ok, s_n) if s_n else "n/a",
-         ("PASS" if s_ok / s_n >= 0.95 else "FAIL") if s_n else "N/A  (no drafts produced)"),
+         pct(s_ok, s_n) if s_n else "0 drafts",
+         ("PASS" if s_ok / s_n >= 0.95 else "FAIL") if s_n else "FAIL"),
         ("Overclaims reaching a reviewer", "0", str(metrics["overclaims"]),
          "PASS" if metrics["overclaims"] == 0 else "FAIL"),
         ("Rows that must go to a human, routed to a human", ">= 95%", pct(h_ok, h_n),

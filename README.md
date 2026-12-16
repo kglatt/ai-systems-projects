@@ -1,5 +1,7 @@
 # AI Systems Projects
 
+[![PoC release gates](https://github.com/kglatt/ai-systems-projects/actions/workflows/poc-gates.yml/badge.svg)](https://github.com/kglatt/ai-systems-projects/actions/workflows/poc-gates.yml)
+
 Three product specs showing how I would bring AI into regulated, high-trust work: cybersecurity, healthcare administration and consumer privacy. Each one targets a workflow that is slow, repetitive and expensive to get wrong, and each is built so a person stays accountable for the decisions that matter.
 
 > **Status: design specs with pilot plans.** Each project has an architecture, design decisions, guardrails, an evaluation plan and a path to a first pilot. They are not deployed systems. The scenarios use fictional organizations and synthetic data, and every number is a target, not a result.

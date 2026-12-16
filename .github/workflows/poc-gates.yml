@@ -32,3 +32,5 @@ jobs:
         run: python3 projects/03-personal-data-removal-agent/poc/removal_agent.py > /dev/null
       - name: Check that the removal agent gates can fail and the sample output is current
         run: python3 projects/03-personal-data-removal-agent/poc/ci_check.py
+      - name: Check that the removal agent demo page is built from a fresh run
+        run: python3 projects/03-personal-data-removal-agent/demo/ci_check.py

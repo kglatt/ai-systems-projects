@@ -95,6 +95,8 @@ It runs the loop from this spec for the synthetic persona Jane Example against t
 
 CI runs this on every change, then breaks each guardrail in turn (match threshold, data minimization, the approval gate, CAPTCHA handling, the paywall check, registry-only navigation, evidence capture) and requires the gates to fail. See [`poc/ci_check.py`](poc/ci_check.py).
 
+**A walkthrough for non-engineers.** [`demo/`](demo/) turns the same run into a one-page click-through: the twelve sites one at a time, the match scores, and the gates, with a toggle that breaks the match threshold so you can watch a gate fail. Every number on it is generated from the proof of concept and checked in CI. Download `demo/index.html` and open it in a browser.
+
 **What it does not show.** The agent is rules over simple pages, so this tests the guardrails, not a language model, real sites or real bot defenses. The scripted user approves every preview it is shown, which is the worst case, so the agent's own checks are what is being tested. The twelve sites, the match weights and the removal times were written together, so the results are a smoke test, not a benchmark, and the 5 of 6 confirmation rate rests on invented removal times. User time per listing is not measured, because it needs a real person.
 
 **Next.** Put a real browser driver behind the same approval gate and host allowlist, then try a few real opt-out pages on the owner's own data with the owner watching.

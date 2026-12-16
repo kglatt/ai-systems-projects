@@ -1,0 +1,47 @@
+name: Publish demo page
+
+# Publishes one file, projects/03-personal-data-removal-agent/demo/index.html, as the site at the
+# root of the repo's GitHub Pages address. Nothing else in the repo is part of the site.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "projects/03-personal-data-removal-agent/demo/**"
+      - "projects/03-personal-data-removal-agent/poc/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Only publish a page that matches a fresh run of the proof of concept
+        run: python3 projects/03-personal-data-removal-agent/demo/ci_check.py
+      - name: Stage the demo page as the whole site
+        run: |
+          mkdir _site
+          cp projects/03-personal-data-removal-agent/demo/index.html _site/index.html
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

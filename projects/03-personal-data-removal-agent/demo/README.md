@@ -2,7 +2,7 @@
 
 A one-page walkthrough of the [proof of concept](../poc/) for someone who will not run code. It shows the twelve mock broker sites one at a time (what the agent found, what it decided, exactly which fields it was allowed to send, and what the tracker saw at days 30, 60 and 90), how listings are scored, and the release gates. A toggle lowers the match threshold from 80 to 30 so you can watch the false-match gate fail.
 
-**To view it:** download [`index.html`](index.html) and open it in a browser. GitHub shows this file as source, not as a page, and this repo does not publish a site. The page needs no server and no installs; it loads two Google fonts and falls back to system fonts without them.
+**To view it:** open the live page at https://kglatt.github.io/ai-systems-projects/. It is published from `index.html` in this folder by [`.github/workflows/pages.yml`](../../../.github/workflows/pages.yml), which first runs `ci_check.py` and then publishes that one file and nothing else from the repo. You can also download `index.html` and open it in a browser. The page needs no server and no installs; it loads two Google fonts and falls back to system fonts without them.
 
 ## Where the numbers come from
 

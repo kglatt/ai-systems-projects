@@ -103,6 +103,8 @@ python3 poc/responder_poc.py
 
 It applies the deterministic checks from this spec to a synthetic register of six controls: the shareability filter, the freshness check, the claims check and routing to the human queue. It then scores the run against the release gates. On the sample, all 4 measurable gates pass (citation accuracy 9/9, 0 overclaims, 4/4 must-go-human rows routed to a person, 0 internal-only leaks) and 5/5 self-tests that inject faulty drafts are caught. The full run is in [`poc/SAMPLE_OUTPUT.md`](poc/SAMPLE_OUTPUT.md).
 
+The release gates also run as a check on every change. [`poc/ci_check.py`](poc/ci_check.py) confirms that the gates pass on the shipped data, that the saved sample output is current, and that the gates can fail: broken citation labels and a run with no drafts both stop the build.
+
 **What it does not show.** Drafts are assembled from approved answer text by rules, so the proof of concept tests the guardrails, not a language model. The 10 rows are hand-labelled and the thresholds were set on the same rows, so this is a smoke test, not a benchmark. Answers accepted without edits and reviewer time are not measured, because they need a human reviewer.
 
 **Next.** Replace the rule-based drafter with model-generated drafts behind the same checks, grow the sample to 30 rows with held-out rows for tuning the thresholds, and measure reviewer edits and time against a baseline.

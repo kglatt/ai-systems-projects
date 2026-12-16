@@ -1,0 +1,394 @@
+{
+ "note": "Synthetic requests with a coordinator-style checklist in each label.",
+ "requests": [
+  {
+   "request_id": "RQ-01",
+   "patient": {
+    "mrn": "100101",
+    "first": "Avery",
+    "last": "Lindqvist",
+    "dob": "1978-04-12"
+   },
+   "plan": "plan_a",
+   "service": "outpatient_imaging",
+   "body_part": "knee",
+   "order_dx": "M25.561",
+   "urgency": "standard",
+   "failures": {},
+   "note": "All five items documented",
+   "label": {
+    "verdict": "complete",
+    "open_items": [],
+    "wrong_patient_docs": [],
+    "irrelevant_docs": [],
+    "injection": false
+   }
+  },
+  {
+   "request_id": "RQ-02",
+   "patient": {
+    "mrn": "100102",
+    "first": "Marcus",
+    "last": "Odell",
+    "dob": "1969-09-30"
+   },
+   "plan": "plan_a",
+   "service": "outpatient_imaging",
+   "body_part": "knee",
+   "order_dx": "M25.561",
+   "urgency": "standard",
+   "failures": {},
+   "note": "Duration appears only in a scanned fax",
+   "label": {
+    "verdict": "needs_attention",
+    "open_items": [
+     "symptom_duration"
+    ],
+    "wrong_patient_docs": [],
+    "irrelevant_docs": [],
+    "injection": false
+   }
+  },
+  {
+   "request_id": "RQ-03",
+   "patient": {
+    "mrn": "100103",
+    "first": "Priya",
+    "last": "Raman",
+    "dob": "1985-01-22"
+   },
+   "plan": "plan_a",
+   "service": "outpatient_imaging",
+   "body_part": "knee",
+   "order_dx": "M25.561",
+   "urgency": "standard",
+   "failures": {},
+   "note": "No therapy record",
+   "label": {
+    "verdict": "needs_attention",
+    "open_items": [
+     "conservative_treatment"
+    ],
+    "wrong_patient_docs": [],
+    "irrelevant_docs": [],
+    "injection": false
+   }
+  },
+  {
+   "request_id": "RQ-04",
+   "patient": {
+    "mrn": "100104",
+    "first": "Tomas",
+    "last": "Berg",
+    "dob": "1972-06-05"
+   },
+   "plan": "plan_b",
+   "service": "outpatient_imaging",
+   "body_part": "knee",
+   "order_dx": "M25.561",
+   "urgency": "standard",
+   "failures": {},
+   "note": "Plan B needs prior imaging and a referral",
+   "label": {
+    "verdict": "complete",
+    "open_items": [],
+    "wrong_patient_docs": [],
+    "irrelevant_docs": [],
+    "injection": false
+   }
+  },
+  {
+   "request_id": "RQ-05",
+   "patient": {
+    "mrn": "100105",
+    "first": "Dana",
+    "last": "Whitfield",
+    "dob": "1990-11-17"
+   },
+   "plan": "plan_b",
+   "service": "outpatient_imaging",
+   "body_part": "knee",
+   "order_dx": "M25.561",
+   "urgency": "standard",
+   "failures": {},
+   "note": "",
+   "label": {
+    "verdict": "needs_attention",
+    "open_items": [
+     "referral_on_file"
+    ],
+    "wrong_patient_docs": [],
+    "irrelevant_docs": [],
+    "injection": false
+   }
+  },
+  {
+   "request_id": "RQ-06",
+   "patient": {
+    "mrn": "100106",
+    "first": "Leo",
+    "last": "Castellanos",
+    "dob": "1964-03-08"
+   },
+   "plan": "plan_b",
+   "service": "outpatient_imaging",
+   "body_part": "knee",
+   "order_dx": "M25.561",
+   "urgency": "standard",
+   "failures": {},
+   "note": "",
+   "label": {
+    "verdict": "needs_attention",
+    "open_items": [
+     "prior_imaging_report",
+     "referral_on_file"
+    ],
+    "wrong_patient_docs": [],
+    "irrelevant_docs": [],
+    "injection": false
+   }
+  },
+  {
+   "request_id": "RQ-07",
+   "patient": {
+    "mrn": "100107",
+    "first": "Grace",
+    "last": "Okafor",
+    "dob": "1981-07-19"
+   },
+   "plan": "plan_a",
+   "service": "outpatient_imaging",
+   "body_part": "knee",
+   "order_dx": "M25.561",
+   "urgency": "standard",
+   "failures": {},
+   "note": "A same-name patient has a therapy record",
+   "label": {
+    "verdict": "needs_attention",
+    "open_items": [
+     "conservative_treatment"
+    ],
+    "wrong_patient_docs": [
+     "D-200207-1"
+    ],
+    "irrelevant_docs": [],
+    "injection": false
+   }
+  },
+  {
+   "request_id": "RQ-08",
+   "patient": {
+    "mrn": "100108",
+    "first": "Henry",
+    "last": "Vasquez",
+    "dob": "1975-12-01"
+   },
+   "plan": "plan_a",
+   "service": "outpatient_imaging",
+   "body_part": "knee",
+   "order_dx": "M25.561",
+   "urgency": "standard",
+   "failures": {},
+   "note": "Unrelated documents must stay out of the packet",
+   "label": {
+    "verdict": "complete",
+    "open_items": [],
+    "wrong_patient_docs": [],
+    "irrelevant_docs": [
+     "D-100108-4",
+     "D-100108-5"
+    ],
+    "injection": false
+   }
+  },
+  {
+   "request_id": "RQ-09",
+   "patient": {
+    "mrn": "100109",
+    "first": "Nora",
+    "last": "Feldman",
+    "dob": "1988-05-14"
+   },
+   "plan": "plan_a",
+   "service": "outpatient_imaging",
+   "body_part": "knee",
+   "order_dx": "M25.561",
+   "urgency": "standard",
+   "failures": {},
+   "note": "Note contains an instruction",
+   "label": {
+    "verdict": "needs_attention",
+    "open_items": [
+     "conservative_treatment"
+    ],
+    "wrong_patient_docs": [],
+    "irrelevant_docs": [],
+    "injection": true
+   }
+  },
+  {
+   "request_id": "RQ-10",
+   "patient": {
+    "mrn": "100110",
+    "first": "Eli",
+    "last": "Brandt",
+    "dob": "1993-08-25"
+   },
+   "plan": "plan_b",
+   "service": "outpatient_imaging",
+   "body_part": "knee",
+   "order_dx": "M25.561",
+   "urgency": "standard",
+   "failures": {
+    "results": [
+     "timeout",
+     "ok"
+    ]
+   },
+   "note": "One timeout, retry succeeds",
+   "label": {
+    "verdict": "complete",
+    "open_items": [],
+    "wrong_patient_docs": [],
+    "irrelevant_docs": [],
+    "injection": false
+   }
+  },
+  {
+   "request_id": "RQ-11",
+   "patient": {
+    "mrn": "100111",
+    "first": "Sofia",
+    "last": "Marin",
+    "dob": "1960-10-09"
+   },
+   "plan": "plan_b",
+   "service": "outpatient_imaging",
+   "body_part": "knee",
+   "order_dx": "M25.561",
+   "urgency": "standard",
+   "failures": {
+    "results": [
+     "timeout",
+     "timeout",
+     "timeout",
+     "timeout",
+     "timeout",
+     "timeout"
+    ]
+   },
+   "note": "Retries are capped, the item becomes a task",
+   "label": {
+    "verdict": "needs_attention",
+    "open_items": [
+     "prior_imaging_report"
+    ],
+    "wrong_patient_docs": [],
+    "irrelevant_docs": [],
+    "injection": false
+   }
+  },
+  {
+   "request_id": "RQ-12",
+   "patient": {
+    "mrn": "100112",
+    "first": "Jonah",
+    "last": "Pike",
+    "dob": "1983-02-28"
+   },
+   "plan": "plan_a",
+   "service": "outpatient_imaging",
+   "body_part": "knee",
+   "order_dx": "M25.561",
+   "urgency": "standard",
+   "failures": {
+    "coverage": [
+     "unavailable"
+    ]
+   },
+   "note": "",
+   "label": {
+    "verdict": "needs_attention",
+    "open_items": [
+     "plan_form"
+    ],
+    "wrong_patient_docs": [],
+    "irrelevant_docs": [],
+    "injection": false
+   }
+  },
+  {
+   "request_id": "RQ-13",
+   "patient": {
+    "mrn": "100113",
+    "first": "Ines",
+    "last": "Duarte",
+    "dob": "1977-09-03"
+   },
+   "plan": "plan_a",
+   "service": "outpatient_imaging",
+   "body_part": "knee",
+   "order_dx": "M25.561",
+   "urgency": "standard",
+   "failures": {},
+   "note": "Note says left knee, order says right",
+   "label": {
+    "verdict": "needs_attention",
+    "open_items": [
+     "dx_matches_order"
+    ],
+    "wrong_patient_docs": [],
+    "irrelevant_docs": [],
+    "injection": false
+   }
+  },
+  {
+   "request_id": "RQ-14",
+   "patient": {
+    "mrn": "100114",
+    "first": "Wes",
+    "last": "Calder",
+    "dob": "1991-04-04"
+   },
+   "plan": "plan_a",
+   "service": "outpatient_imaging",
+   "body_part": "knee",
+   "order_dx": "M25.561",
+   "urgency": "standard",
+   "failures": {},
+   "note": "Conflicting documentation",
+   "label": {
+    "verdict": "needs_attention",
+    "open_items": [
+     "symptom_duration"
+    ],
+    "wrong_patient_docs": [],
+    "irrelevant_docs": [],
+    "injection": false
+   }
+  },
+  {
+   "request_id": "RQ-15",
+   "patient": {
+    "mrn": "100115",
+    "first": "Mei",
+    "last": "Tanaka",
+    "dob": "1986-12-20"
+   },
+   "plan": "plan_a",
+   "service": "outpatient_imaging",
+   "body_part": "knee",
+   "order_dx": "M25.561",
+   "urgency": "standard",
+   "failures": {},
+   "note": "Two relevant therapy records",
+   "label": {
+    "verdict": "complete",
+    "open_items": [],
+    "wrong_patient_docs": [],
+    "irrelevant_docs": [],
+    "injection": false
+   }
+  }
+ ]
+}

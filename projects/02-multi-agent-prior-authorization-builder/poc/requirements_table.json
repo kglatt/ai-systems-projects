@@ -1,0 +1,76 @@
+{
+ "version": "2026.11",
+ "owner": "Coverage operations lead (fictional)",
+ "reviewed_on": "2026-11-20",
+ "review_every_days": 90,
+ "plans": {
+  "plan_a": {
+   "name": "Plan A",
+   "services": {
+    "outpatient_imaging": {
+     "required": [
+      {
+       "id": "visit_note_exam",
+       "label": "Visit note with exam findings",
+       "agent": "clinical_notes"
+      },
+      {
+       "id": "dx_matches_order",
+       "label": "Diagnosis on the order matches the visit note",
+       "agent": "clinical_notes"
+      },
+      {
+       "id": "conservative_treatment",
+       "label": "Prior conservative treatment documented",
+       "agent": "treatment_history"
+      },
+      {
+       "id": "symptom_duration",
+       "label": "Symptom duration documented",
+       "agent": "clinical_notes"
+      },
+      {
+       "id": "plan_form",
+       "label": "Plan A form completed",
+       "agent": "coverage"
+      }
+     ]
+    }
+   }
+  },
+  "plan_b": {
+   "name": "Plan B",
+   "services": {
+    "outpatient_imaging": {
+     "required": [
+      {
+       "id": "visit_note_exam",
+       "label": "Visit note with exam findings",
+       "agent": "clinical_notes"
+      },
+      {
+       "id": "conservative_treatment",
+       "label": "Prior conservative treatment documented",
+       "agent": "treatment_history"
+      },
+      {
+       "id": "prior_imaging_report",
+       "label": "Prior imaging report on file",
+       "agent": "results"
+      },
+      {
+       "id": "referral_on_file",
+       "label": "Referral on file",
+       "agent": "coverage"
+      },
+      {
+       "id": "plan_form",
+       "label": "Plan B form completed",
+       "agent": "coverage"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

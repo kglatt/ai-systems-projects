@@ -113,6 +113,7 @@ SELF-TESTS (faulty drafts injected to prove each check fires)
   [PASS] Claims check blocks a standard the cited control does not support
   [PASS] Leak check catches an internal-only vendor name
   [PASS] Citation check blocks a claim with no citation
+  [PASS] Specifics check blocks a number the cited control does not contain
 
 RELEASE GATES (targets from the README, illustrative)
 ----------------------------------------------------------------------------------------------------
@@ -131,7 +132,7 @@ Informational
   False escalations to a human   : 0
   Drafts blocked by claims check : 0
 
-RESULT: PASS  4/4 measured gates met, 5/5 self-tests passed, 2 gates not measurable without a reviewer
+RESULT: PASS  4/4 measured gates met, 6/6 self-tests passed, 2 gates not measurable without a reviewer
 ```
 
 ## Reading the results

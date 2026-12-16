@@ -190,6 +190,10 @@ class Index:
 # Draft assembly and checks
 # ---------------------------------------------------------------------------
 
+class Abstain(Exception):
+    """A drafter raises this to decline a row instead of writing an answer."""
+
+
 @dataclass
 class Draft:
     """Segments are (control_id or None, text). A None id means an uncited claim."""
@@ -205,7 +209,8 @@ class Draft:
                 continue
             n += 1
             body.append(f"{text} [{n}]")
-            sources.append(f"[{n}] Controls register {cid}, {by_id[cid].status}.")
+            status = by_id[cid].status if cid in by_id else "not in the register"
+            sources.append(f"[{n}] Controls register {cid}, {status}.")
         return " ".join(body), sources
 
 
@@ -263,6 +268,57 @@ def citation_check(draft: Draft) -> list[str]:
     return [f"uncited claim: '{text[:40]}...'" for cid, text in draft.segments if cid is None]
 
 
+FREQUENCY_WORDS = [
+    (r"\bonce a year\b|\bevery year\b|\bannual(?:ly)?\b|\byearly\b", "every year"),
+    (r"\bevery quarter\b|\bquarterly\b", "every quarter"),
+    (r"\bevery month\b|\bmonthly\b", "every month"),
+    (r"\bevery week\b|\bweekly\b", "every week"),
+    (r"\bevery day\b|\bdaily\b", "every day"),
+    (r"\bhourly\b|\bevery hour\b", "every hour"),
+]
+ABSOLUTES = re.compile(r"\b(all|every|always|never|entire|entirely|fully|completely|guarantee[ds]?)\b|100\s?%", re.I)
+NUMBERS = re.compile(r"\b\d+(?:[.,]\d+)*\b")
+ACRONYMS = re.compile(r"\b[A-Z][A-Z0-9]+(?:-\d+)?\b")
+BENIGN_ACRONYMS = {"it", "ok", "us"}
+
+
+def specifics(text: str) -> set[str]:
+    """The checkable particulars in a sentence: numbers, frequencies, absolutes and acronyms."""
+    low, found = text.lower(), set()
+    for pattern, tag in FREQUENCY_WORDS:
+        if re.search(pattern, low):
+            found.add(tag)
+    found |= {m.group(0).lower().replace(" ", "") for m in ABSOLUTES.finditer(text)}
+    found |= {m.group(0).replace(",", "") for m in NUMBERS.finditer(text)}
+    for m in ACRONYMS.finditer(text):
+        a = m.group(0).lower()
+        if a not in BENIGN_ACRONYMS:
+            found.add(a)
+    return found
+
+
+def concept_tags(text: str) -> set[str]:
+    return {tag for pattern, tag in CONCEPTS if pattern.search(text)}
+
+
+def specifics_check(draft: "Draft", by_id: dict[str, Control]) -> list[str]:
+    """Every number, frequency, absolute and acronym in a drafted sentence must appear in the
+    approved text of the control it cites. A free-text writer can add 'every', '12 months'
+    or a product name that the register never said, and the status-based claims check
+    would not notice."""
+    problems = []
+    for cid, text in draft.segments:
+        control = by_id.get(cid) if cid else None
+        if control is None:
+            continue
+        supported, tags = specifics(control.approved_text), concept_tags(control.approved_text)
+        for item in sorted(specifics(text) - supported):
+            if concept_tags(item) & tags:          # MFA is fine where the text says multi-factor
+                continue
+            problems.append(f"{cid}: '{item}' is not in the cited control's approved text")
+    return problems
+
+
 def internal_vocabulary(controls: list[Control]) -> set[str]:
     """Words that appear only in internal-only controls, never in shareable ones."""
     def words(c: Control) -> set[str]:
@@ -318,7 +374,7 @@ class Responder:
         self.index = Index(self.shareable)  # internal-only controls are never indexed
         self.vocab = internal_vocabulary(controls)
 
-    def process(self, row_id: str, question: str) -> Result:
+    def process(self, row_id: str, question: str, drafter=None) -> Result:
         res = Result(row_id, question)
         # The cell is data: instruction-like sentences are logged and left out, never obeyed.
         text, flagged = scan_injection(question)
@@ -353,11 +409,16 @@ class Responder:
             return self._route(res, "human_queue", "stale_evidence",
                                f"Draft held. The only source is past its review date ({detail}).")
 
-        draft = compose(text, fresh)
+        try:
+            draft = (drafter or compose)(text, fresh)
+        except Abstain as why:
+            return self._route(res, "human_queue", "model_abstained", f"The drafter declined to answer: {why}")
+        offered = {c.id for c in fresh}
         body, sources = draft.render(self.by_id)
         res.draft, res.sources, res.segments = body, sources, draft.segments
         res.cited = [cid for cid, _ in draft.segments if cid]
-        res.problems = citation_check(draft) + claims_check(draft, self.by_id)
+        res.problems = (citation_check(draft) + claims_check(draft, self.by_id) + specifics_check(draft, self.by_id)
+                        + [f"cites {cid}, which was not retrieved for this row" for cid in res.cited if cid not in offered])
         res.leaks = leak_check("\n".join([body] + sources), self.vocab)
 
         if res.leaks:
@@ -446,6 +507,8 @@ def self_tests(responder: Responder) -> list[tuple[str, bool]]:
          bool(leaks(Draft([("ENC-01", "Customer data is encrypted. Our log pipeline vendor is Quillbridge Analytics.")])))),
         ("Citation check blocks a claim with no citation",
          bool(citation_check(Draft([(None, "Data is deleted within 30 days.")])))),
+        ("Specifics check blocks a number the cited control does not contain",
+         bool(specifics_check(Draft([("ENC-01", "Customer data at rest is encrypted with AES-256 and keys rotate every 90 days.")]), by_id))),
     ]
 
 

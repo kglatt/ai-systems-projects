@@ -85,6 +85,18 @@ Commercial removal services exist. This project explores the workflow, the guard
 
 ## Status and next steps
 
-**Design spec.** A prototype would build the registry and tracker, run scans against mock broker sites, and prove the approval gate: no submission leaves the device without the user's click.
+**Design spec plus a runnable proof of concept.** Run it with Python 3 and no installs:
+
+```bash
+python3 poc/removal_agent.py
+```
+
+It runs the loop from this spec for the synthetic persona Jane Example against twelve mock broker sites served from the local machine, so nothing touches the internet. The sandbox plants the traps: a same-name stranger, a CAPTCHA, email verification, a form that asks for more than the registry says, a paywall, an off-site redirect, a lookalike scam link and a page that tries to instruct the agent. Every submission must carry a token from the approval gate, and a token covers exactly the fields the user saw. On the sample, all 9 measured gates pass: 0 wrong-person submissions, 9 of 9 listings found, 5 of 6 submitted removals confirmed within 45 days, and 0 over-shared fields, unapproved submissions, CAPTCHA bypass attempts, paywall posts or requests outside the registry. One listing relists at day 60 and the tracker catches it. The full run is in [`poc/SAMPLE_OUTPUT.md`](poc/SAMPLE_OUTPUT.md).
+
+CI runs this on every change, then breaks each guardrail in turn (match threshold, data minimization, the approval gate, CAPTCHA handling, the paywall check, registry-only navigation, evidence capture) and requires the gates to fail. See [`poc/ci_check.py`](poc/ci_check.py).
+
+**What it does not show.** The agent is rules over simple pages, so this tests the guardrails, not a language model, real sites or real bot defenses. The scripted user approves every preview it is shown, which is the worst case, so the agent's own checks are what is being tested. The twelve sites, the match weights and the removal times were written together, so the results are a smoke test, not a benchmark, and the 5 of 6 confirmation rate rests on invented removal times. User time per listing is not measured, because it needs a real person.
+
+**Next.** Put a real browser driver behind the same approval gate and host allowlist, then try a few real opt-out pages on the owner's own data with the owner watching.
 
 **Version 2 idea: email confirmation links.** The agent could read the dedicated opt-out inbox and open a confirmation link only when its domain matches the registry entry for a pending request. Any other link is shown to the user and never opened. This removes the most tedious manual step, so I'd ship it only after version 1 proves the approval gate and match scoring work.
